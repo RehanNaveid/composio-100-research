@@ -1,0 +1,7 @@
+[
+  {"id": 81, "name": "Stripe", "category": "Finance and Fintech", "hint_url": "stripe.com/docs/api"},
+  {"id": 44, "name": "Salesforce Commerce Cloud", "category": "Ecommerce", "hint_url": "developer.salesforce.com/docs/commerce"},
+  {"id": 98, "name": "Mermaid CLI", "category": "AI, Research and Media-native", "hint_url": "github.com/mermaid-js/mermaid-cli"},
+  {"id": 5, "name": "Twenty", "category": "CRM and Sales", "hint_url": "twenty.com"},
+  {"id": 50, "name": "fanbasis", "category": "Ecommerce", "hint_url": "fanbasis.com"}
+]

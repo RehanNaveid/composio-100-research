@@ -1,0 +1,70 @@
+app,field,original_value,pre_escalation_value,verifier_value,agreement,first_pass_agreement,evidence_snippets
+Ahrefs,access_model,"""paid_plan""","""paid_plan""","""paid_plan""",match,match,[https://docs.ahrefs.com/ahrefs-connect/docs/how-it-works] you will need an Ahrefs Enterprise plan to activate your integration in producti
+Ahrefs,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,[https://docs.ahrefs.com/] ## REST API
+Ahrefs,auth_methods,"[""api_key"", ""oauth2""]","[""api_key"", ""oauth2""]","[""oauth2"", ""api_key""]",match,match,[https://docs.ahrefs.com/] Create and manage your API keys | [https://docs.ahrefs.com/ahrefs-connect/docs/how-it-works] Your app integrates with Ahrefs API via OAuth.
+Binance,access_model,"""self_serve""","""self_serve""",null,verifier_also_unsure,verifier_also_unsure,[https://binance-docs.github.io/Brokerage-API/General/] General Info - Binance Link API Docs (public documentation)
+Binance,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,[https://binance-docs.github.io/Brokerage-API/General/] Rest API Information ... The base endpoint is: https://api.binance.com
+Binance,auth_methods,"[""api_key""]","[""api_key""]","[""api_key""]",match,match,[https://binance-docs.github.io/Brokerage-API/General/] API-keys are passed into the Rest API via the `X-MBX-APIKEY` header.
+Brex,access_model,"""admin_approval""","""admin_approval""","""admin_approval""",match,match,[https://developer.brex.com/guides/authentication] Sign in to dashboard.brex.com as an account admin or card admin.
+Brex,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,"[https://developer.brex.com/] Brex APIs use the REST architecture, are defined using the OpenAPI specification"
+Brex,auth_methods,"[""token""]","[""token""]","[""token""]",match,match,"[https://developer.brex.com/guides/authentication] Authorization: ""Bearer {{your user_token here}}"""
+Close,access_model,"""self_serve""",null,null,verifier_also_unsure,match,[https://close.com/pricing] [Try for free](https://app.close.com/signup/)
+Close,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,"[https://developer.close.com/api/overview] Base URL: `https://api.close.com/api/v1`
+Close uses industry-standard REST conve"
+Close,auth_methods,"[""api_key"", ""oauth2""]","[""api_key"", ""oauth2""]","[""api_key"", ""oauth2"", ""basic""]",mismatch,mismatch,"[https://developer.close.com/api/overview] All API requests require authentication. Two methods are supported:
+- API Keys —"
+Copper,access_model,"""partnership""","""partnership""","""partnership""",match,match,"[https://developer.copper.com/introduction/oauth/index.html] To register your application, contact us (partners@copper.com). You will need to"
+Copper,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,[https://developer.copper.com/] The Copper Web API provides a RESTful interface with JSON-formatted responses to
+Copper,auth_methods,"[""oauth2"", ""api_key""]","[""oauth2"", ""api_key""]","[""oauth2"", ""api_key""]",match,match,[https://developer.copper.com/introduction/oauth/index.html] You can now access the Copper Developer API via OAuth2.0. This authentication me
+Datadog,access_model,null,null,null,match,match,
+Datadog,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,[https://docs.datadoghq.com/api/latest.md] The Datadog API is an HTTP REST API.
+Datadog,auth_methods,"[""api_key"", ""oauth2""]","[""api_key"", ""oauth2""]",null,verifier_also_unsure,verifier_also_unsure,[https://docs.datadoghq.com/api/latest.md] Authenticate to the API with an API key using the header `DD-API-KEY`. For some  | [https://docs.datadoghq.com/extend/authorization/oauth2_in_datadog.md] This page provides a step-by-step overview on how to implement the OAuth protoco | [https://docs.datadoghq.com/extend/authorization.md] Datadog uses the OAuth 2.0 (OAuth2) Authorization Framework to allow users to se
+Ecwid,access_model,null,null,null,match,match,
+Ecwid,api_surface_type,"""not_found""","""not_found""",null,verifier_also_unsure,verifier_also_unsure,"[https://api-docs.ecwid.com/docs/site-templates-glossary] Site templates glossary
+Instant Site
+Website builder created by Ecwid that allow"
+Ecwid,auth_methods,null,null,null,match,match,
+Freshdesk,access_model,null,null,null,match,match,[https://developers.freshdesk.com/] Log in with your Freshdesk account
+Freshdesk,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,[https://developers.freshdesk.com/api/] Create a Ticket /api/v2/tickets ... List All Tickets /api/v2/tickets ... Create 
+Freshdesk,auth_methods,null,null,null,match,match,[https://developers.freshdesk.com/api/] Authentication How does it work? Who can access my helpdesk? Can everybody see m
+GoHighLevel,access_model,null,null,null,match,match,
+GoHighLevel,api_surface_type,null,null,null,match,match,
+GoHighLevel,auth_methods,null,null,null,match,match,
+Google Ads,access_model,"""admin_approval""",null,"""admin_approval""",match,mismatch,[https://developers.google.com/google-ads/api/docs/productionize/access-levels] The Google Ads API has access levels tied to the developer token and requires an
+Google Ads,api_surface_type,"""documented_rest""",null,"""documented_rest""",match,mismatch,"[https://developers.google.com/google-ads/api/rest/overview] The Google Ads API supports calls via either gRPC or REST interfaces, both utili"
+Google Ads,auth_methods,"[""oauth2"", ""token""]","[""oauth2"", ""token""]",null,verifier_also_unsure,verifier_also_unsure,[https://developers.google.com/google-ads/api/docs/oauth/overview] Google Ads API utilizes the OAuth 2.0 protocol for authentication and authorizat
+Pinterest,access_model,"""admin_approval""","""admin_approval""","""admin_approval""",match,match,[https://developers.pinterest.com/docs/getting-started/authentication/] Application requests are reviewed each business day. As soon as your app has bee
+Pinterest,api_surface_type,"""documented_rest""","""documented_rest""",null,verifier_also_unsure,verifier_also_unsure,[https://developers.pinterest.com/docs/overview/welcome/] Refer to our API reference for a comprehensive look at available endpoints inclu
+Pinterest,auth_methods,"[""oauth2""]","[""oauth2""]","[""oauth2""]",match,match,[https://developers.pinterest.com/docs/getting-started/authentication/] Build a working authentication flow based on OAuth 2
+Pipedrive,access_model,"""self_serve""","""self_serve""","""self_serve""",match,match,[https://developers.pipedrive.com/docs/api/v1] The API token can be obtained manually from the Pipedrive app.
+Pipedrive,api_surface_type,"""documented_rest""","""documented_rest""",null,verifier_also_unsure,verifier_also_unsure,"[https://developers.pipedrive.com/docs/api/v1/Oauth] GET /oauth/authorize
+POST /oauth/token
+POST /oauth/token"
+Pipedrive,auth_methods,"[""api_key"", ""oauth2""]","[""oauth2"", ""api_key""]",null,verifier_also_unsure,verifier_also_unsure,[https://developers.pipedrive.com/docs/api/v1] The API token can be obtained manually from the Pipedrive app. | [https://developers.pipedrive.com/docs/api/v1/Oauth] Using OAuth 2.0 is necessary for developing apps that are available in the Piped | [https://developers.pipedrive.com/docs/api/v1/Oauth] Using OAuth 2.0 is necessary for developing apps that are available in the Piped | [https://developers.pipedrive.com/docs/api/v1/Oauth] GET /oauth/authorize ... POST /oauth/token ... Refreshing the tokens POST /oauth
+Ramp,access_model,null,null,"""admin_approval""",mismatch,mismatch,[https://docs.ramp.com/developer-api/] Apply for access at https://agents.ramp.com/cards.
+Ramp,api_surface_type,"""documented_rest""","""documented_rest""",null,verifier_also_unsure,verifier_also_unsure,"[https://docs.ramp.com/developer-api/] The API exposes Custom Records, Webhooks for event-driven integrations, and the "
+Ramp,auth_methods,null,null,null,match,match,"[https://docs.ramp.com/developer-api/] The API exposes Custom Records, Webhooks for event-driven integrations, and the "
+Salesforce Commerce Cloud,access_model,"""self_serve""","""self_serve""",null,verifier_also_unsure,verifier_also_unsure,[https://developer.salesforce.com/docs/commerce/commerce-solutions/guide/scapi-get-started.html] Replace `{client_id}` and `{client_secret}` with your SLAS private client creden
+Salesforce Commerce Cloud,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,"[https://developer.salesforce.com/docs/commerce/commerce-solutions/guide/scapi-get-started.html] The B2C Commerce API (SCAPI) is a set of RESTful APIs for building storefronts, "
+Salesforce Commerce Cloud,auth_methods,"[""oauth2"", ""token""]","[""oauth2"", ""token""]","[""oauth2""]",mismatch,mismatch,[https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization.html] Authorization for the B2C Commerce API resources is handled not through user per
+Shopify,access_model,"""admin_approval""",null,"""admin_approval""",match,mismatch,"[https://shopify.dev/docs/api/usage] With a few APIs, you’ll need to request access from Shopify and be approved befo"
+Shopify,api_surface_type,"""documented_graphql""","""documented_graphql""","""documented_graphql""",match,match,[https://shopify.dev/docs/api] GraphQL Admin API – Build apps that extend and interact with the Shopify admin. 
+Shopify,auth_methods,"[""token""]","[""token""]","[""token""]",match,match,"[https://shopify.dev/docs/api/usage/authentication] To call a Shopify API, your code sends an access token in a request header to au"
+Stripe,access_model,"""self_serve""",null,"""self_serve""",match,mismatch,[https://docs.stripe.com/release-phases] Users can self-serve access in the Dashboard.
+Stripe,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,[https://docs.stripe.com/api] The Stripe API is organized around REST... Base URL https://api.stripe.com
+Stripe,auth_methods,null,"[""api_key"", ""oauth2""]",null,match,verifier_also_unsure,"[https://docs.stripe.com/api] The API key that you use to authenticate the request determines whether the requ | [https://docs.stripe.com/stripe-apps/api-authentication/oauth] Use the industry standard OAuth 2.0 to authenticate requests to the Stripe API o | [https://docs.stripe.com/api/authentication] The Stripe API uses API keys to authenticate requests. | [https://docs.stripe.com/api/authentication] The Stripe API authenticates requests using HTTP Basic Auth. Provide your API ke | [https://docs.stripe.com/api/authentication] If you need to authenticate using bearer auth (for example, for a cross-origin r"
+Supabase,access_model,null,null,null,match,match,
+Supabase,api_surface_type,"""not_found""","""not_found""",null,verifier_also_unsure,verifier_also_unsure,"[https://supabase.com/docs] Build your backend
+Build with a complete backend platform, from your database to"
+Supabase,auth_methods,"[""oauth2"", ""token"", ""other""]","[""oauth2"", ""token"", ""other""]","[""oauth2""]",mismatch,mismatch,[https://supabase.com/docs/guides/auth/oauth-server] Supabase Auth implements the OAuth 2.1 authorization code flow with PKCE (Proof 
+Vercel,access_model,"""self_serve""","""self_serve""","""self_serve""",match,match,[https://vercel.com/docs/rest-api/authentication] POST /v3/user/tokens – Create an Auth Token
+Vercel,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,"[https://vercel.com/docs/rest-api/authentication] | Method | Endpoint | Description |
+|---|---|---|
+| POST | /v1/integrations/sso/"
+Vercel,auth_methods,"[""oauth2"", ""token""]","[""oauth2"", ""token""]","[""oauth2"", ""token""]",match,match,"[https://vercel.com/docs/sign-in-with-vercel] Vercel's IdP uses the OAuth 2.0 authorization framework... also supports OpenID  | [https://vercel.com/docs/rest-api/authentication] Create an Auth Token, List Auth Tokens, Delete an authentication token"
+Zendesk,access_model,null,null,null,match,match,
+Zendesk,api_surface_type,"""documented_rest""","""documented_rest""","""documented_rest""",match,match,[https://developer.zendesk.com/documentation/api-basics/getting-started/about-the-zendesk-developer-platform/] Zendesk's REST APIs let you access Zendesk data and functionality using code ins
+Zendesk,auth_methods,"[""oauth2"", ""token""]","[""oauth2"", ""token""]",null,verifier_also_unsure,verifier_also_unsure,"[https://developer.zendesk.com/documentation/authentication/api-tokens-to-oauth/] OAuth is the recommended authentication method because it… Doesn’t require users | [https://developer.zendesk.com/documentation/authentication/api-tokens-to-oauth/] Before you begin… Access to the app or integration code that currently uses API  | [https://developer.zendesk.com/documentation/authentication/oauth-migration/] Zendesk API tokens will be permanently deactivated on April 30, 2027... | [https://developer.zendesk.com/documentation/authentication/oauth-migration/] With API token authentication, your integration sends a static credential (your  | [https://developer.zendesk.com/documentation/authentication/oauth-migration/] Choose the right OAuth flow"
+fanbasis,access_model,null,null,"""self_serve""",mismatch,mismatch,"[https://www.fanbasis.com/] One place to create, sell, and get paid, with payments built in."
+fanbasis,api_surface_type,"""not_found""","""not_found""",null,verifier_also_unsure,verifier_also_unsure,"[https://www.fanbasis.com/] Enterprise & APIsEmbedded checkouts, multi-rail payouts, APIs and SDKs. Everythi"
+fanbasis,auth_methods,null,null,null,match,match,"[https://www.fanbasis.com/] Enterprise & APIsEmbedded checkouts, multi-rail payouts, APIs and SDKs. Everythi"

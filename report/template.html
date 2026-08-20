@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composio 100 SaaS AI-Agent Toolkit Research Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-elevated: #1a2234;
+      --bg-surface-glass: rgba(26, 34, 52, 0.75);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(99, 102, 241, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+      
+      --accent-primary: #6366f1;
+      --accent-secondary: #06b6d4;
+      --accent-glow: rgba(99, 102, 241, 0.15);
+
+      --verdict-build-now: #10b981;
+      --verdict-build-now-bg: rgba(16, 185, 129, 0.12);
+      --verdict-gate: #f59e0b;
+      --verdict-gate-bg: rgba(245, 158, 11, 0.12);
+      --verdict-outreach: #38bdf8;
+      --verdict-outreach-bg: rgba(56, 189, 248, 0.12);
+      --verdict-blocked: #f43f5e;
+      --verdict-blocked-bg: rgba(244, 63, 94, 0.12);
+      --verdict-review: #a855f7;
+      --verdict-review-bg: rgba(168, 85, 247, 0.12);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Ambient background lights */
+    .ambient-glow {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      max-width: 1400px;
+      height: 600px;
+      background: radial-gradient(circle at 50% 10%, rgba(99, 102, 241, 0.12), transparent 70%),
+                  radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.08), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      color: var(--text-main);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .badge-primary {
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .badge-shippable {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      animation: pulse-glow 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(16, 185, 129, 0.2); }
+      50% { box-shadow: 0 0 16px rgba(16, 185, 129, 0.4); }
+    }
+
+    /* Section 1: Hero & Headline */
+    .hero-section {
+      margin-bottom: 3.5rem;
+      padding-top: 1rem;
+    }
+
+    .hero-preheader {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 60%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 900px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-subtitle strong {
+      color: #e2e8f0;
+    }
+
+    /* Stat Cards Grid */
+    .stat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-surface-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-accent);
+      box-shadow: 0 12px 24px -10px var(--accent-glow);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      opacity: 0.8;
+    }
+
+    .stat-card.shippable-card::before {
+      background: linear-gradient(90deg, #10b981, #06b6d4);
+    }
+
+    .stat-card-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      font-family: var(--font-mono);
+    }
+
+    .stat-card-desc {
+      font-size: 0.825rem;
+      color: var(--text-faint);
+    }
+
+    /* Common Card / Section Styling */
+    .section {
+      margin-bottom: 4rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .card-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.75rem;
+    }
+
+    /* Section 2: Pattern Cards */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .progress-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .progress-header-name {
+      font-weight: 600;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+    }
+
+    .progress-header-count {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .progress-track {
+      background: rgba(255, 255, 255, 0.05);
+      height: 8px;
+      border-radius: 9999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    }
+
+    .progress-fill.green { background: linear-gradient(90deg, #059669, #10b981); }
+    .progress-fill.amber { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .progress-fill.rose  { background: linear-gradient(90deg, #e11d48, #f43f5e); }
+    .progress-fill.purple{ background: linear-gradient(90deg, #7c3aed, #a855f7); }
+
+    /* Category Cross-Tab Matrix */
+    .table-container {
+      overflow-x: auto;
+    }
+
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    .clean-table th {
+      background: var(--bg-surface-elevated);
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .clean-table td {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+    }
+
+    .clean-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Section 3: Searchable Matrix */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.5rem;
+      padding: 0.65rem 1rem 0.65rem 2.25rem;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-faint);
+      font-size: 0.9rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-pill {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 0.5rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover, .filter-pill.active {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+    }
+
+    .verdict-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.375rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .tag-BUILD_NOW { background: var(--verdict-build-now-bg); color: var(--verdict-build-now); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .tag-BUILD_WITH_GATE { background: var(--verdict-gate-bg); color: var(--verdict-gate); border: 1px solid rgba(245, 158, 11, 0.3); }
+    .tag-OUTREACH { background: var(--verdict-outreach-bg); color: var(--verdict-outreach); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tag-BLOCKED_NO_API { background: var(--verdict-blocked-bg); color: var(--verdict-blocked); border: 1px solid rgba(244, 63, 94, 0.3); }
+    .tag-NEEDS_REVIEW { background: var(--verdict-review-bg); color: var(--verdict-review); border: 1px solid rgba(168, 85, 247, 0.3); }
+
+    .matrix-row {
+      cursor: pointer;
+    }
+
+    .matrix-details-row {
+      background: rgba(15, 23, 42, 0.6) !important;
+      display: none;
+    }
+
+    .matrix-details-row.open {
+      display: table-row;
+    }
+
+    .evidence-box {
+      padding: 1rem;
+      font-size: 0.85rem;
+      border-left: 3px solid var(--accent-primary);
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 0.5rem 0;
+    }
+
+    .evidence-quote {
+      font-style: italic;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    .evidence-source {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-faint);
+    }
+
+    /* Section 4: Architecture Diagram */
+    .arch-diagram {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .arch-step {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1rem;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .arch-step:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .arch-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      margin-bottom: 0.75rem;
+    }
+
+    .arch-step-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #f8fafc;
+      margin-bottom: 0.25rem;
+    }
+
+    .arch-step-model {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .arch-step-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .human-oversight-card {
+      background: rgba(244, 63, 94, 0.05);
+      border: 1px solid rgba(244, 63, 94, 0.2);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .human-oversight-title {
+      font-weight: 700;
+      color: #fb7185;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Section 5: Verification */
+    .accuracy-dial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .accuracy-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .accuracy-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 185, 129, 0.1);
+      border: 3px solid #10b981;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #34d399;
+    }
+
+    .accuracy-info h4 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .accuracy-info p {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+    }
+
+    /* Code block */
+    .code-box {
+      background: #000000;
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #38bdf8;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title { font-size: 1.85rem; }
+      .container { padding: 1.5rem 1rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <div class="container">
+    <!-- SECTION 1: HEADLINE & STATS -->
+    <header class="hero-section">
+      <div class="hero-preheader">
+        <span class="badge badge-primary">Take-Home Research Pipeline</span>
+        <span class="badge badge-shippable">{{SHIPPABLE_GAP_COUNT}} Shippable Gaps Found</span>
+      </div>
+      <h1 class="hero-title">100 SaaS Applications Evaluated as AI-Agent Toolkits</h1>
+      <p class="hero-subtitle">
+        Automated autonomous research pipeline analyzing <strong>100 SaaS APIs</strong> with multi-agent consensus extraction, deterministic Python decision logic, and blind verification.
+      </p>
+
+      <div class="stat-cards-grid">
+        <div class="stat-card shippable-card">
+          <div class="stat-card-label">Shippable Gaps</div>
+          <div class="stat-card-value" style="color: #34d399;">{{SHIPPABLE_GAP_COUNT}}</div>
+          <div class="stat-card-desc">Self-serve APIs ready to build today with NO existing Composio toolkit</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Self-Serve Rate</div>
+          <div class="stat-card-value">{{SELF_SERVE_PCT}}%</div>
+          <div class="stat-card-desc">{{SELF_SERVE_COUNT}} of {{SUCCESS_COUNT}} apps offer instant self-serve developer access</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Buildable Today</div>
+          <div class="stat-card-value">{{BUILDABLE_TODAY_COUNT}}</div>
+          <div class="stat-card-desc">Combined BUILD_NOW ({{BUILD_NOW_COUNT}}) + BUILD_WITH_GATE ({{BUILD_WITH_GATE_COUNT}})</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Primary Blocker</div>
+          <div class="stat-card-value" style="font-size: 1.4rem; color: #f59e0b; padding-top: 0.4rem;">{{MOST_COMMON_BLOCKER_SHORT}}</div>
+          <div class="stat-card-desc">{{MOST_COMMON_BLOCKER_DESC}}</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 2: PATTERN CARDS -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Ecosystem Patterns & Bottlenecks</h2>
+          <p class="section-desc">Macro analysis of API protocols, credential accessibility, and developer gating across SaaS categories</p>
+        </div>
+      </div>
+
+      <div class="pattern-grid">
+        <!-- Auth Distribution Card -->
+        <div class="card-panel">
+          <h3 style="margin-bottom: 1.25rem; font-size: 1.1rem;">Authentication Method Distribution</h3>
+          <div class="progress-list">
+            {{AUTH_DISTRIBUTION_HTML}}
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-faint); margin-top: 1.25rem;">
+            * Apps may support multiple auth methods simultaneously (e.g. OAuth2 + API Key).
+          </p>
+        </div>
+
+        <!-- Verdict Distribution Card -->
+        <div class="card-panel">
+          <h3 style="margin-bottom: 1.25rem; font-size: 1.1rem;">Verdict Breakdown</h3>
+          <div class="progress-list">
+            {{VERDICT_DISTRIBUTION_HTML}}
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-faint); margin-top: 1.25rem;">
+            * Evaluated deterministically in decide.py with zero LLM variance.
+          </p>
+        </div>
+      </div>
+
+      <!-- Category Matrix -->
+      <div class="card-panel" style="margin-top: 1.5rem;">
+        <h3 style="margin-bottom: 1rem; font-size: 1.1rem;">Access Model Breakdown by SaaS Category</h3>
+        <div class="table-container">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Self-Serve</th>
+                <th>Paid Plan Gate</th>
+                <th>Admin / Partner</th>
+                <th>Unknown / Blocked</th>
+                <th>Total Apps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{CATEGORY_MATRIX_ROWS}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SEARCHABLE 100-APP MATRIX -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Searchable 100-App Research Matrix</h2>
+          <p class="section-desc">Interactive audit table with grounding evidence, exact snippets, and toolkit gap flags</p>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="controls-bar">
+          <div class="search-input-wrapper">
+            <span class="search-icon">&#128269;</span>
+            <input type="text" id="appSearch" class="search-input" placeholder="Search app name, category, auth method...">
+          </div>
+          <div class="filter-pills">
+            <button class="filter-pill active" onclick="filterVerdict('ALL')">All ({{TOTAL_APPS}})</button>
+            <button class="filter-pill" onclick="filterVerdict('BUILD_NOW')">BUILD_NOW ({{BUILD_NOW_COUNT}})</button>
+            <button class="filter-pill" onclick="filterVerdict('SHIPPABLE_GAP')">Shippable Gaps ({{SHIPPABLE_GAP_COUNT}})</button>
+            <button class="filter-pill" onclick="filterVerdict('BUILD_WITH_GATE')">Gated ({{BUILD_WITH_GATE_COUNT}})</button>
+            <button class="filter-pill" onclick="filterVerdict('OUTREACH')">Outreach ({{OUTREACH_COUNT}})</button>
+            <button class="filter-pill" onclick="filterVerdict('NEEDS_REVIEW')">Review ({{NEEDS_REVIEW_COUNT}})</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="clean-table" id="appsMatrixTable">
+            <thead>
+              <tr>
+                <th onclick="sortTable(0)" style="cursor: pointer;">App &#x25B4;&#x25BE;</th>
+                <th onclick="sortTable(1)" style="cursor: pointer;">Category &#x25B4;&#x25BE;</th>
+                <th>Auth Methods</th>
+                <th onclick="sortTable(3)" style="cursor: pointer;">Access Model &#x25B4;&#x25BE;</th>
+                <th onclick="sortTable(4)" style="cursor: pointer;">API Surface &#x25B4;&#x25BE;</th>
+                <th onclick="sortTable(5)" style="cursor: pointer;">Verdict &#x25B4;&#x25BE;</th>
+                <th>Composio Status</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody">
+              {{MATRIX_TABLE_ROWS}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HOW THE AGENT WORKS -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Autonomous Architecture & Governance</h2>
+          <p class="section-desc">Multi-pass discovery, multi-model consensus, and strictly segregated deterministic decision gates</p>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="arch-diagram">
+          <div class="arch-step">
+            <div class="arch-step-num">1</div>
+            <div class="arch-step-title">Discovery</div>
+            <div class="arch-step-model">Composio Search / Fetch</div>
+            <div class="arch-step-desc">Targeted domain-bounded queries & JS-fallback scraping to gather raw documentation text.</div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-step-num">2</div>
+            <div class="arch-step-title">Primary Extraction</div>
+            <div class="arch-step-model">Nvidia Nemotron Free</div>
+            <div class="arch-step-desc">Extracts atomic claims + verbatim grounded snippets (&lt;300 chars) with null-if-unsure rule.</div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-step-num">3</div>
+            <div class="arch-step-title">Escalation Pass</div>
+            <div class="arch-step-model">Qwen3 Free Lineage</div>
+            <div class="arch-step-desc">Triggers only on low-confidence or source conflicts using an independent 2nd model lineage.</div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-step-num">4</div>
+            <div class="arch-step-title">Reconciliation</div>
+            <div class="arch-step-model">Pure Python Truth Table</div>
+            <div class="arch-step-desc">Deterministic truth-table merges primary & escalation claims without hallucinated confidence.</div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-step-num">5</div>
+            <div class="arch-step-title">Decision Gate</div>
+            <div class="arch-step-model">decide.py (Zero LLM)</div>
+            <div class="arch-step-desc">Strict precedence: confidence checks first, then API existence, then access model. Flags gaps.</div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-step-num">6</div>
+            <div class="arch-step-title">Blind Verification</div>
+            <div class="arch-step-model">DeepSeek Free Lineage</div>
+            <div class="arch-step-desc">Stratified sample evaluated with claims hidden to calculate first-pass vs post-reconcile accuracy.</div>
+          </div>
+        </div>
+
+        <div class="human-oversight-card">
+          <div class="human-oversight-title">
+            <span>&#9888;</span> Where Human Review Was Required
+          </div>
+          <p style="font-size: 0.875rem; color: #fecdd3; line-height: 1.5;">
+            {{HUMAN_OVERSIGHT_TEXT}}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: VERIFICATION & AUDIT -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Blind Verification & Accuracy Audit</h2>
+          <p class="section-desc">Independent second-opinion testing without disclosing initial extraction values to the model</p>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="accuracy-dial-grid">
+          <div class="accuracy-card">
+            <div class="accuracy-circle">{{POST_VERIFY_ACCURACY_PCT}}%</div>
+            <div class="accuracy-info">
+              <h4>Post-Reconciliation Accuracy</h4>
+              <p>Agreement between blind verifier and final reconciled claims across the 20-app stratified sample.</p>
+            </div>
+          </div>
+          <div class="accuracy-card">
+            <div class="accuracy-circle" style="border-color: #6366f1; color: #818cf8; background: rgba(99, 102, 241, 0.1);">{{FIRST_PASS_ACCURACY_PCT}}%</div>
+            <div class="accuracy-info">
+              <h4>First-Pass Accuracy</h4>
+              <p>Agreement rate of initial extraction before multi-agent escalation and reconciliation occurred.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Sampled Disagreements & Edge Cases (Notable Mismatches)</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+          Transparent disclosure of where blind verification differed from primary extraction for human review:
+        </p>
+
+        <div class="table-container">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>App</th>
+                <th>Field</th>
+                <th>Original / Reconciled</th>
+                <th>Blind Verifier Reading</th>
+                <th>Grounding Evidence Snippet</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{NOTABLE_MISMATCHES_ROWS}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: REPRODUCE -->
+    <footer class="section">
+      <div class="card-panel" style="background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));">
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Reproduce & Source Code</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+          The complete pipeline is open, standalone, and strictly adheres to rate limits & budget quotas.
+        </p>
+        <div class="code-box">
+# 1. Run the autonomous pipeline (pilot 5 apps or full 100)
+python orchestrator.py --apps apps.json --limit 5
+
+# 2. Run blind stratified verification
+python verify.py --results results.jsonl
+
+# 3. Generate static HTML case study report
+python report/build_report.py
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Client-side Search & Filtering for the 100-App Matrix
+    const searchInput = document.getElementById('appSearch');
+    const tableBody = document.getElementById('matrixTableBody');
+    let currentVerdictFilter = 'ALL';
+
+    function toggleDetails(rowId) {
+      const detailsRow = document.getElementById('details-' + rowId);
+      if (detailsRow) {
+        detailsRow.classList.toggle('open');
+      }
+    }
+
+    function filterVerdict(verdict) {
+      currentVerdictFilter = verdict;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.includes(verdict) || (verdict === 'ALL' && btn.textContent.startsWith('All'))) {
+          btn.classList.add('active');
+        }
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = (searchInput.value || '').toLowerCase().trim();
+      const rows = tableBody.querySelectorAll('tr.matrix-row');
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowVerdict = row.getAttribute('data-verdict') || '';
+        const isShippable = row.getAttribute('data-shippable') === 'true';
+        const id = row.getAttribute('data-id');
+        const detailsRow = document.getElementById('details-' + id);
+
+        let matchesFilter = true;
+        if (currentVerdictFilter === 'SHIPPABLE_GAP') {
+          matchesFilter = isShippable;
+        } else if (currentVerdictFilter !== 'ALL') {
+          matchesFilter = (rowVerdict === currentVerdictFilter);
+        }
+
+        const matchesSearch = !query || text.includes(query);
+
+        if (matchesFilter && matchesSearch) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+          if (detailsRow) detailsRow.classList.remove('open');
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+
+    // Simple column sorting
+    let sortAsc = true;
+    function sortTable(colIndex) {
+      const rows = Array.from(tableBody.querySelectorAll('tr.matrix-row'));
+      rows.sort((a, b) => {
+        const aVal = a.children[colIndex].textContent.trim();
+        const bVal = b.children[colIndex].textContent.trim();
+        return sortAsc ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+      });
+      sortAsc = !sortAsc;
+      rows.forEach(r => {
+        tableBody.appendChild(r);
+        const detailsRow = document.getElementById('details-' + r.getAttribute('data-id'));
+        if (detailsRow) tableBody.appendChild(detailsRow);
+      });
+    }
+  </script>
+</body>
+</html>

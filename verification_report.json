@@ -1,0 +1,147 @@
+{
+  "generated_at": "2026-08-20T19:48:07.685069+00:00",
+  "sample_size": 20,
+  "total_verdicts": 60,
+  "overall_agreement_rate": 0.7,
+  "overall_first_pass_agreement_rate": 0.6333,
+  "per_field": [
+    {
+      "field": "access_model",
+      "total": 20,
+      "match": 15,
+      "verifier_also_unsure": 3,
+      "mismatch": 2,
+      "agreement_rate": 0.75,
+      "first_pass_match": 13,
+      "first_pass_mismatch": 7,
+      "first_pass_agreement_rate": 0.65
+    },
+    {
+      "field": "api_surface_type",
+      "total": 20,
+      "match": 14,
+      "verifier_also_unsure": 6,
+      "mismatch": 0,
+      "agreement_rate": 0.7,
+      "first_pass_match": 13,
+      "first_pass_mismatch": 7,
+      "first_pass_agreement_rate": 0.65
+    },
+    {
+      "field": "auth_methods",
+      "total": 20,
+      "match": 13,
+      "verifier_also_unsure": 4,
+      "mismatch": 3,
+      "agreement_rate": 0.65,
+      "first_pass_match": 12,
+      "first_pass_mismatch": 8,
+      "first_pass_agreement_rate": 0.6
+    }
+  ],
+  "notable_mismatches": [
+    {
+      "app": "Salesforce Commerce Cloud",
+      "field": "auth_methods",
+      "original_value": [
+        "oauth2",
+        "token"
+      ],
+      "pre_escalation_value": [
+        "oauth2",
+        "token"
+      ],
+      "verifier_value": [
+        "oauth2"
+      ],
+      "agreement": "mismatch",
+      "first_pass_agreement": "mismatch",
+      "evidence_snippets": [
+        {
+          "source_url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization.html",
+          "snippet": "Authorization for the B2C Commerce API resources is handled not through user permissions, but through client permissions... we’ve defined a set of scopes based on the OAuth 2.1 standard... Both the Admin and Shopper APIs are authorized using an access token in the form of a JSON Web Token(JWT)."
+        }
+      ]
+    },
+    {
+      "app": "fanbasis",
+      "field": "access_model",
+      "original_value": null,
+      "pre_escalation_value": null,
+      "verifier_value": "self_serve",
+      "agreement": "mismatch",
+      "first_pass_agreement": "mismatch",
+      "evidence_snippets": [
+        {
+          "source_url": "https://www.fanbasis.com/",
+          "snippet": "One place to create, sell, and get paid, with payments built in."
+        }
+      ]
+    },
+    {
+      "app": "Ramp",
+      "field": "access_model",
+      "original_value": null,
+      "pre_escalation_value": null,
+      "verifier_value": "admin_approval",
+      "agreement": "mismatch",
+      "first_pass_agreement": "mismatch",
+      "evidence_snippets": [
+        {
+          "source_url": "https://docs.ramp.com/developer-api/",
+          "snippet": "Apply for access at https://agents.ramp.com/cards."
+        }
+      ]
+    },
+    {
+      "app": "Close",
+      "field": "auth_methods",
+      "original_value": [
+        "api_key",
+        "oauth2"
+      ],
+      "pre_escalation_value": [
+        "api_key",
+        "oauth2"
+      ],
+      "verifier_value": [
+        "api_key",
+        "oauth2",
+        "basic"
+      ],
+      "agreement": "mismatch",
+      "first_pass_agreement": "mismatch",
+      "evidence_snippets": [
+        {
+          "source_url": "https://developer.close.com/api/overview",
+          "snippet": "All API requests require authentication. Two methods are supported:\n- API Keys — Best for scripts... Use HTTP Basic Auth with your API key as the username and an empty password.\n- OAuth 2.0 — Best for user-facing integrations."
+        }
+      ]
+    },
+    {
+      "app": "Supabase",
+      "field": "auth_methods",
+      "original_value": [
+        "oauth2",
+        "token",
+        "other"
+      ],
+      "pre_escalation_value": [
+        "oauth2",
+        "token",
+        "other"
+      ],
+      "verifier_value": [
+        "oauth2"
+      ],
+      "agreement": "mismatch",
+      "first_pass_agreement": "mismatch",
+      "evidence_snippets": [
+        {
+          "source_url": "https://supabase.com/docs/guides/auth/oauth-server",
+          "snippet": "Supabase Auth implements the OAuth 2.1 authorization code flow with PKCE (Proof Key for Code Exchange).\nAccess tokens are standard Supabase JWTs that include `user_id`, `role`, and `client_id` claims."
+        }
+      ]
+    }
+  ]
+}
